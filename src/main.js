@@ -23,14 +23,14 @@ if (navToggle && navLinks) {
   navToggle.addEventListener('click', () => {
     const expanded = navToggle.getAttribute('aria-expanded') === 'true';
     navToggle.setAttribute('aria-expanded', String(!expanded));
-    navLinks.classList.toggle('is-open', !expanded);
+    navLinks.classList.toggle('open', !expanded);
   });
 
   // Close on link click (mobile)
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       navToggle.setAttribute('aria-expanded', 'false');
-      navLinks.classList.remove('is-open');
+      navLinks.classList.remove('open');
     });
   });
 
@@ -38,7 +38,7 @@ if (navToggle && navLinks) {
   document.addEventListener('click', e => {
     if (!header.contains(e.target)) {
       navToggle.setAttribute('aria-expanded', 'false');
-      navLinks.classList.remove('is-open');
+      navLinks.classList.remove('open');
     }
   });
 }
@@ -58,9 +58,9 @@ const revealObserver = new IntersectionObserver(
   { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
 );
 
-document.querySelectorAll('[data-reveal]').forEach((el, i) => {
-  // Stagger siblings within the same parent
-  const siblings = el.parentElement.querySelectorAll('[data-reveal]');
+// Support both [data-reveal] (FE CSS) and .js-reveal (Designer HTML)
+document.querySelectorAll('[data-reveal], .js-reveal').forEach((el) => {
+  const siblings = el.parentElement.querySelectorAll('[data-reveal], .js-reveal');
   const idx = Array.from(siblings).indexOf(el);
   el.style.transitionDelay = `${idx * 80}ms`;
   revealObserver.observe(el);
@@ -151,10 +151,41 @@ sustainCards.forEach((card, i) => {
 });
 
 // ============================================================
-// Ticker duplicate guard: only add if not pre-duplicated
+// Stat counters: animate numbers when scrolled into view
 // ============================================================
-const tickers = document.querySelectorAll('.ticker-track, .number-track');
-tickers.forEach(track => {
-  // The HTML already includes duplicated content for seamless looping
-  // No JS needed — CSS animation handles it
+const counterObserver = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseFloat(el.dataset.target);
+      const duration = 1800;
+      const start = performance.now();
+      const isFloat = String(el.dataset.target).includes('.');
+
+      const tick = (now) => {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        // ease out expo
+        const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        const current = target * eased;
+        el.textContent = isFloat
+          ? current.toFixed(1)
+          : Math.round(current).toLocaleString();
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      counterObserver.unobserve(el);
+    });
+  },
+  { threshold: 0.5 }
+);
+
+document.querySelectorAll('.js-counter .stat-value[data-target]').forEach(el => {
+  el.textContent = '0';
+  counterObserver.observe(el);
 });
+
+// ============================================================
+// Ticker: no-JS guard — CSS animation handles looping
+// ============================================================
