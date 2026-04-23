@@ -1,191 +1,192 @@
 /**
- * Coca-Cola Website — Interactions & Animations
+ * Lumina Pro — Interactions & Animations
+ * Vanilla JS: scroll reveals, parallax, color picker, count-up
  */
 
-// ============================================================
-// Header: scroll-based state
-// ============================================================
-const header = document.getElementById('site-header');
-if (header) {
-  const onScroll = () => {
-    header.classList.toggle('scrolled', window.scrollY > 40);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+// ─── Navigation scroll state ────────────────────────────────
+const navBar = document.getElementById('nav-bar');
+
+function handleNavScroll() {
+  navBar.classList.toggle('is-scrolled', window.scrollY > 12);
 }
 
-// ============================================================
-// Mobile nav toggle
-// ============================================================
-const navToggle = document.getElementById('nav-toggle');
-const navLinks  = document.getElementById('nav-links');
-if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-    navToggle.setAttribute('aria-expanded', String(!expanded));
-    navLinks.classList.toggle('open', !expanded);
-  });
+window.addEventListener('scroll', handleNavScroll, { passive: true });
+handleNavScroll();
 
-  // Close on link click (mobile)
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navToggle.setAttribute('aria-expanded', 'false');
-      navLinks.classList.remove('open');
-    });
-  });
+// ─── Scroll reveal (IntersectionObserver) ───────────────────
+const revealEls = document.querySelectorAll('[data-reveal]');
 
-  // Close on outside click
-  document.addEventListener('click', e => {
-    if (!header.contains(e.target)) {
-      navToggle.setAttribute('aria-expanded', 'false');
-      navLinks.classList.remove('open');
-    }
-  });
-}
-
-// ============================================================
-// Intersection Observer: reveal animations
-// ============================================================
 const revealObserver = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      const el = entry.target;
+      const delay = parseInt(el.dataset.revealDelay ?? '0', 10);
+
+      setTimeout(() => {
+        el.classList.add('is-visible');
+      }, delay);
+
+      revealObserver.unobserve(el);
     });
   },
-  { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+  { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
 );
 
-// Support both [data-reveal] (FE CSS) and .js-reveal (Designer HTML)
-document.querySelectorAll('[data-reveal], .js-reveal').forEach((el) => {
-  const siblings = el.parentElement.querySelectorAll('[data-reveal], .js-reveal');
-  const idx = Array.from(siblings).indexOf(el);
-  el.style.transitionDelay = `${idx * 80}ms`;
-  revealObserver.observe(el);
-});
+revealEls.forEach((el) => revealObserver.observe(el));
 
-// ============================================================
-// Progress bars: animate when visible
-// ============================================================
-const progressObserver = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.width = `calc(var(--pct) * 1%)`;
-        progressObserver.unobserve(entry.target);
-      }
+// ─── Parallax on hero phone ──────────────────────────────────
+const heroPhone = document.getElementById('hero-phone');
+
+let ticking = false;
+
+function handleParallax() {
+  if (!heroPhone) return;
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      const scrolled = window.scrollY;
+      const maxScroll = window.innerHeight;
+      const progress = Math.min(scrolled / maxScroll, 1);
+
+      heroPhone.style.transform = `translateY(${progress * -30}px) scale(${1 - progress * 0.04})`;
+      ticking = false;
+    });
+    ticking = true;
+  }
+}
+
+window.addEventListener('scroll', handleParallax, { passive: true });
+
+// ─── Subtle phone float animation ───────────────────────────
+function startPhoneFloat() {
+  if (!heroPhone) return;
+
+  let start = null;
+
+  function animate(ts) {
+    if (!start) start = ts;
+    const elapsed = ts - start;
+    const offset = Math.sin(elapsed / 2800) * 8;
+
+    // Only apply float when not scrolling (parallax takes over otherwise)
+    if (window.scrollY < 10) {
+      heroPhone.style.transform = `translateY(${offset}px)`;
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+}
+
+startPhoneFloat();
+
+// ─── Count-up numbers ───────────────────────────────────────
+const countEls = document.querySelectorAll('.spec-num[data-count]');
+
+function easeOutExpo(t) {
+  return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+}
+
+function animateCount(el, target, duration = 1400) {
+  const start = performance.now();
+
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = easeOutExpo(progress);
+    const current = Math.round(eased * target);
+
+    el.textContent = current.toLocaleString();
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    }
+  }
+
+  requestAnimationFrame(update);
+}
+
+const countObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+
+      animateCount(el, target);
+      countObserver.unobserve(el);
     });
   },
   { threshold: 0.4 }
 );
 
-document.querySelectorAll('.sustain-progress__fill').forEach(bar => {
-  bar.style.width = '0';
-  bar.style.transition = 'width 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s';
-  progressObserver.observe(bar);
-});
+countEls.forEach((el) => countObserver.observe(el));
 
-// ============================================================
-// Smooth active-section nav highlight
-// ============================================================
-const sections = document.querySelectorAll('section[id]');
-const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+// ─── Color picker ────────────────────────────────────────────
+const colorPhone = document.getElementById('color-phone');
+const colorName  = document.getElementById('color-name');
+const swatches   = document.querySelectorAll('.swatch');
 
-const sectionObserver = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        navAnchors.forEach(a => {
-          const matches = a.getAttribute('href') === `#${id}`;
-          a.style.color = matches ? 'var(--white)' : '';
-        });
-      }
-    });
-  },
-  { threshold: 0.35 }
-);
-sections.forEach(s => sectionObserver.observe(s));
+if (colorPhone && colorName && swatches.length) {
+  // Set initial state
+  colorPhone.classList.add('finish-natural');
 
-// ============================================================
-// Product cards: tilt on hover (desktop only)
-// ============================================================
-if (!window.matchMedia('(hover: none)').matches) {
-  document.querySelectorAll('.product-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width  - 0.5;
-      const y = (e.clientY - rect.top)  / rect.height - 0.5;
-      card.style.transform = `
-        translateY(-6px)
-        perspective(600px)
-        rotateY(${x * 5}deg)
-        rotateX(${-y * 5}deg)
-      `;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
+  swatches.forEach((swatch) => {
+    swatch.addEventListener('click', () => {
+      const color = swatch.dataset.color;
+      const name  = swatch.dataset.name;
+
+      // Update active swatch
+      swatches.forEach((s) => {
+        s.classList.remove('is-active');
+        s.setAttribute('aria-pressed', 'false');
+      });
+      swatch.classList.add('is-active');
+      swatch.setAttribute('aria-pressed', 'true');
+
+      // Crossfade color phone
+      colorPhone.style.opacity = '0';
+      colorPhone.style.transform = 'translateY(-8px) scale(0.96)';
+
+      setTimeout(() => {
+        colorPhone.className = `color-phone finish-${color}`;
+        colorName.textContent = name;
+
+        colorPhone.style.opacity = '1';
+        colorPhone.style.transform = '';
+      }, 200);
     });
   });
+
+  // Apply transition styles via JS (keeps CSS clean)
+  colorPhone.style.transition = 'opacity 0.2s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1)';
 }
 
-// ============================================================
-// Hero heading: character reveal on load
-// ============================================================
-const heroHeading = document.querySelector('.hero-heading');
-if (heroHeading && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  // Trigger via CSS, but also ensure the heading is ready
-  setTimeout(() => {
-    heroHeading.classList.add('is-visible');
-  }, 100);
+// ─── Smooth anchor scrolling ─────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener('click', (e) => {
+    const target = document.querySelector(anchor.getAttribute('href'));
+    if (!target) return;
+
+    e.preventDefault();
+
+    const navH = navBar ? navBar.getBoundingClientRect().height : 52;
+    const top  = target.getBoundingClientRect().top + window.scrollY - navH - 8;
+
+    window.scrollTo({ top, behavior: 'smooth' });
+  });
+});
+
+// ─── Reduce motion guard ─────────────────────────────────────
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (prefersReducedMotion) {
+  // Mark all reveal elements visible immediately
+  revealEls.forEach((el) => el.classList.add('is-visible'));
+
+  // Stop float animation by overriding style
+  if (heroPhone) heroPhone.style.transform = 'none';
 }
-
-// ============================================================
-// Sustainability cards: stagger reveal
-// ============================================================
-const sustainCards = document.querySelectorAll('.sustain-card[data-reveal]');
-sustainCards.forEach((card, i) => {
-  card.style.transitionDelay = `${i * 120}ms`;
-});
-
-// ============================================================
-// Stat counters: animate numbers when scrolled into view
-// ============================================================
-const counterObserver = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const target = parseFloat(el.dataset.target);
-      const duration = 1800;
-      const start = performance.now();
-      const isFloat = String(el.dataset.target).includes('.');
-
-      const tick = (now) => {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / duration, 1);
-        // ease out expo
-        const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-        const current = target * eased;
-        el.textContent = isFloat
-          ? current.toFixed(1)
-          : Math.round(current).toLocaleString();
-        if (progress < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      counterObserver.unobserve(el);
-    });
-  },
-  { threshold: 0.5 }
-);
-
-document.querySelectorAll('.js-counter .stat-value[data-target]').forEach(el => {
-  el.textContent = '0';
-  counterObserver.observe(el);
-});
-
-// ============================================================
-// Ticker: no-JS guard — CSS animation handles looping
-// ============================================================
