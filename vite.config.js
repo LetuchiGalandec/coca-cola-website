@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         phone: resolve(__dirname, 'phone.html'),
+        lumina: resolve(__dirname, 'src/index.html'),
       },
     },
   },
