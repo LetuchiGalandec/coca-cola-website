@@ -2,429 +2,515 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/icons.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Coca‑Cola — Open happiness. Refreshing the world, one sip at a time since 1886." />
-    <title>Coca‑Cola — Open Happiness</title>
+    <meta name="description" content="Coca-Cola — Taste the Feeling. Discover our iconic beverages, 130-year story, and commitment to a sustainable future." />
+    <title>Coca-Cola — Taste the Feeling</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
 
-    <!-- ─── NAVIGATION ──────────────────────────────────────────── -->
-    <header class="site-header" id="site-header" role="banner">
+    <!-- Navigation -->
+    <header class="site-header" id="site-header">
       <nav class="nav" aria-label="Main navigation">
-        <a href="#home" class="nav-logo" aria-label="Coca‑Cola home">
-          <svg class="coke-wordmark" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-            <text x="0" y="48" font-family="'Bebas Neue', sans-serif" font-size="52" fill="currentColor" letter-spacing="2">COCA‑COLA</text>
-          </svg>
+        <a href="#home" class="nav-logo" aria-label="Coca-Cola home">
+          <span class="coke-wordmark">Coca&#8209;Cola</span>
         </a>
-        <button class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links" id="nav-toggle">
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="nav-toggle">
+          <span></span><span></span><span></span>
         </button>
         <ul class="nav-links" id="nav-links" role="list">
           <li><a href="#products">Products</a></li>
           <li><a href="#story">Our Story</a></li>
           <li><a href="#sustainability">Sustainability</a></li>
-          <li><a href="#community">Community</a></li>
           <li><a href="#contact" class="nav-cta">Find a Drink</a></li>
         </ul>
       </nav>
     </header>
 
-    <main id="main-content">
+    <main id="home">
 
-      <!-- ─── HERO ──────────────────────────────────────────────── -->
-      <section class="hero" id="home" aria-labelledby="hero-heading">
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="hero-heading">
         <div class="hero-bg" aria-hidden="true">
-          <div class="hero-wave hero-wave--1"></div>
-          <div class="hero-wave hero-wave--2"></div>
-          <div class="hero-bubbles" aria-hidden="true">
-            <span class="bubble bubble--1"></span>
-            <span class="bubble bubble--2"></span>
-            <span class="bubble bubble--3"></span>
-            <span class="bubble bubble--4"></span>
-            <span class="bubble bubble--5"></span>
-            <span class="bubble bubble--6"></span>
+          <div class="hero-bubbles">
+            <div class="bubble bubble--1"></div>
+            <div class="bubble bubble--2"></div>
+            <div class="bubble bubble--3"></div>
+            <div class="bubble bubble--4"></div>
+            <div class="bubble bubble--5"></div>
+            <div class="bubble bubble--6"></div>
+          </div>
+          <div class="hero-bottle" aria-hidden="true">
+            <svg class="bottle-svg" viewBox="0 0 200 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M80 90 C80 90 58 108 48 148 C36 196 30 256 30 310 C30 400 40 464 62 504 C72 522 82 530 100 530 C118 530 128 522 138 504 C160 464 170 400 170 310 C170 256 164 196 152 148 C142 108 120 90 120 90 Z" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+              <path d="M38 310 C38 310 34 260 40 210" stroke="rgba(255,255,255,0.1)" stroke-width="12" stroke-linecap="round"/>
+              <rect x="40" y="240" width="120" height="150" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <text x="100" y="305" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="16" fill="rgba(255,255,255,0.35)" letter-spacing="1">Coca-Cola</text>
+              <text x="100" y="325" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="7" fill="rgba(255,255,255,0.2)" letter-spacing="3">ORIGINAL TASTE</text>
+              <path d="M84 90 L84 54 M116 90 L116 54" stroke="rgba(255,255,255,0.2)" stroke-width="1.2"/>
+              <path d="M76 90 C78 80 78 66 80 54 L120 54 C122 66 122 80 124 90" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none"/>
+              <rect x="78" y="38" width="44" height="18" rx="9" fill="rgba(244,0,9,0.6)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+              <path d="M58 180 C58 180 52 230 52 290" stroke="rgba(255,255,255,0.08)" stroke-width="10" stroke-linecap="round"/>
+            </svg>
           </div>
         </div>
 
         <div class="hero-content">
-          <p class="hero-eyebrow" aria-label="Est. 1886">Est. 1886</p>
-          <h1 class="hero-heading" id="hero-heading">
-            <span class="hero-heading__line hero-heading__line--1">Open</span>
-            <span class="hero-heading__line hero-heading__line--2">Happiness</span>
+          <div class="hero-eyebrow" data-reveal>Est. 1886 &nbsp;&middot;&nbsp; The Real Thing</div>
+          <h1 id="hero-heading" class="hero-heading" data-reveal>
+            Taste<br>
+            <em>The</em><br>
+            Feeling.
           </h1>
-          <p class="hero-sub">Refreshing the world, one sip at a time.</p>
-          <div class="hero-actions">
-            <a href="#products" class="btn btn--primary">Discover Our Drinks</a>
-            <a href="#story" class="btn btn--ghost">Our Story</a>
+          <p class="hero-sub" data-reveal>
+            A moment. A sip. An icon. Since 1886, Coca-Cola has been
+            the spark behind life's greatest small joys.
+          </p>
+          <div class="hero-actions" data-reveal>
+            <a href="#products" class="btn btn-primary">
+              <span>Explore Products</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#story" class="btn btn-ghost">Our Story</a>
           </div>
         </div>
 
-        <figure class="hero-bottle" aria-hidden="true">
-          <svg class="bottle-svg" viewBox="0 0 160 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Contour bottle silhouette -->
-            <path d="M68 8 L72 2 L88 2 L92 8 L94 28 C110 38 124 58 126 88 L128 180 C130 200 132 220 132 240 C132 340 118 410 80 414 C42 410 28 340 28 240 C28 220 30 200 32 180 L34 88 C36 58 50 38 66 28 Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-            <!-- Label area -->
-            <rect x="38" y="160" width="84" height="120" rx="4" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-            <!-- Coca-Cola on label -->
-            <text x="80" y="215" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="16" fill="rgba(255,255,255,0.9)" letter-spacing="1">COCA‑COLA</text>
-            <text x="80" y="240" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" fill="rgba(255,255,255,0.6)">ORIGINAL TASTE</text>
-            <!-- Cap -->
-            <rect x="66" y="0" width="28" height="12" rx="3" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
-            <!-- Highlight -->
-            <path d="M56 100 C54 130 52 170 52 210 C52 270 54 330 58 370" stroke="rgba(255,255,255,0.25)" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </figure>
-
-        <a href="#products" class="hero-scroll-cue" aria-label="Scroll to products">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+        <div class="hero-ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <span>Coca-Cola Classic</span><span class="ticker-dot">&middot;</span>
+            <span>Zero Sugar</span><span class="ticker-dot">&middot;</span>
+            <span>Cherry Coke</span><span class="ticker-dot">&middot;</span>
+            <span>Coke Orange Spiced</span><span class="ticker-dot">&middot;</span>
+            <span>Coke Starlight</span><span class="ticker-dot">&middot;</span>
+            <span>Coca-Cola Classic</span><span class="ticker-dot">&middot;</span>
+            <span>Zero Sugar</span><span class="ticker-dot">&middot;</span>
+            <span>Cherry Coke</span><span class="ticker-dot">&middot;</span>
+            <span>Coke Orange Spiced</span><span class="ticker-dot">&middot;</span>
+            <span>Coke Starlight</span><span class="ticker-dot">&middot;</span>
+          </div>
+        </div>
       </section>
 
-      <!-- ─── TICKER ─────────────────────────────────────────────── -->
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker-track">
-          <span>Open Happiness</span><span class="ticker-dot">●</span>
-          <span>Taste the Feeling</span><span class="ticker-dot">●</span>
-          <span>Share a Coke</span><span class="ticker-dot">●</span>
-          <span>Always Coca‑Cola</span><span class="ticker-dot">●</span>
-          <span>Open Happiness</span><span class="ticker-dot">●</span>
-          <span>Taste the Feeling</span><span class="ticker-dot">●</span>
-          <span>Share a Coke</span><span class="ticker-dot">●</span>
-          <span>Always Coca‑Cola</span><span class="ticker-dot">●</span>
-        </div>
-      </div>
-
-      <!-- ─── PRODUCTS ───────────────────────────────────────────── -->
-      <section class="products" id="products" aria-labelledby="products-heading">
+      <!-- Products Section -->
+      <section class="products section" id="products" aria-labelledby="products-heading">
         <div class="container">
-          <header class="section-header">
-            <p class="section-eyebrow">Our Portfolio</p>
-            <h2 class="section-heading" id="products-heading">The Drinks<br>You Love</h2>
-          </header>
+          <div class="section-header" data-reveal>
+            <span class="section-eyebrow">Our Portfolio</span>
+            <h2 id="products-heading" class="section-heading">
+              Every Sip,<br><em>A Story</em>
+            </h2>
+          </div>
 
-          <ul class="product-grid" role="list">
-            <li class="product-card product-card--featured js-reveal">
-              <div class="product-card__visual">
-                <div class="product-card__bg product-card__bg--classic"></div>
-                <svg class="product-card__bottle" viewBox="0 0 100 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M42 5 L45 1 L55 1 L58 5 L60 18 C70 24 78 38 79 55 L80 110 C81 125 82 140 82 155 C82 212 74 254 50 256 C26 254 18 212 18 155 C18 140 19 125 20 110 L21 55 C22 38 30 24 40 18 Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-                  <rect x="24" y="98" width="52" height="76" rx="3" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-                  <text x="50" y="133" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="11" fill="white" letter-spacing="0.5">COCA‑COLA</text>
-                  <text x="50" y="148" text-anchor="middle" font-family="'Inter',sans-serif" font-size="6" fill="rgba(255,255,255,0.75)">ORIGINAL TASTE</text>
-                  <rect x="40" y="0" width="20" height="8" rx="2" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
-                  <path d="M34 62 C33 80 32 105 32 130 C32 165 33 205 36 230" stroke="rgba(255,255,255,0.2)" stroke-width="2.5" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <div class="product-card__info">
-                <h3 class="product-card__name">Coca‑Cola<br><em>Classic</em></h3>
-                <p class="product-card__desc">The original. Unmistakably bold, refreshingly crisp — since 1886.</p>
-                <a href="#" class="product-card__link">Explore →</a>
-              </div>
-            </li>
+          <div class="products-bento" role="list">
 
-            <li class="product-card js-reveal">
-              <div class="product-card__visual">
-                <div class="product-card__bg product-card__bg--zero"></div>
-                <svg class="product-card__bottle" viewBox="0 0 100 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M42 5 L45 1 L55 1 L58 5 L60 18 C70 24 78 38 79 55 L80 110 C81 125 82 140 82 155 C82 212 74 254 50 256 C26 254 18 212 18 155 C18 140 19 125 20 110 L21 55 C22 38 30 24 40 18 Z" fill="rgba(0,0,0,0.3)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
-                  <rect x="24" y="98" width="52" height="76" rx="3" fill="rgba(0,0,0,0.25)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-                  <text x="50" y="128" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="11" fill="white" letter-spacing="0.5">COCA‑COLA</text>
-                  <text x="50" y="145" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="11" fill="rgba(255,255,255,0.9)" letter-spacing="1">ZERO</text>
-                  <text x="50" y="160" text-anchor="middle" font-family="'Inter',sans-serif" font-size="6" fill="rgba(255,255,255,0.7)">SUGAR</text>
-                  <rect x="40" y="0" width="20" height="8" rx="2" fill="rgba(0,0,0,0.4)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
-                </svg>
+            <!-- Classic — hero product -->
+            <article class="product-card product-card--hero" role="listitem" data-reveal>
+              <div class="product-card__bg" aria-hidden="true">
+                <div class="product-bubbles">
+                  <div class="pb pb--1"></div>
+                  <div class="pb pb--2"></div>
+                  <div class="pb pb--3"></div>
+                </div>
               </div>
-              <div class="product-card__info">
-                <h3 class="product-card__name">Coca‑Cola<br><em>Zero Sugar</em></h3>
-                <p class="product-card__desc">All the taste. Zero sugar. The same real Coke flavour you crave.</p>
-                <a href="#" class="product-card__link">Explore →</a>
+              <div class="product-card__visual" aria-hidden="true">
+                <div class="product-can" data-color="red">
+                  <div class="can-shine"></div>
+                  <div class="can-label-area">
+                    <span class="can-brand">Coca&#8209;Cola</span>
+                    <span class="can-variant">Classic</span>
+                  </div>
+                  <div class="can-bottom"></div>
+                </div>
               </div>
-            </li>
+              <div class="product-card__content">
+                <span class="product-tag">Since 1886</span>
+                <h3 class="product-name">Coca-Cola<br>Classic</h3>
+                <p class="product-desc">The one that started it all. Unmistakable, unrivalled, unforgettable.</p>
+                <a href="#" class="product-link" aria-label="Learn more about Coca-Cola Classic">
+                  <span>Learn more</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
 
-            <li class="product-card js-reveal">
-              <div class="product-card__visual">
-                <div class="product-card__bg product-card__bg--light"></div>
-                <svg class="product-card__bottle" viewBox="0 0 100 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M42 5 L45 1 L55 1 L58 5 L60 18 C70 24 78 38 79 55 L80 110 C81 125 82 140 82 155 C82 212 74 254 50 256 C26 254 18 212 18 155 C18 140 19 125 20 110 L21 55 C22 38 30 24 40 18 Z" fill="rgba(200,230,200,0.2)" stroke="rgba(200,230,200,0.5)" stroke-width="1.5"/>
-                  <rect x="24" y="98" width="52" height="76" rx="3" fill="rgba(200,230,200,0.15)" stroke="rgba(200,230,200,0.3)" stroke-width="1"/>
-                  <text x="50" y="133" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="11" fill="white" letter-spacing="0.5">COCA‑COLA</text>
-                  <text x="50" y="150" text-anchor="middle" font-family="'Inter',sans-serif" font-size="6" fill="rgba(255,255,255,0.75)">LIGHT TASTE</text>
-                  <rect x="40" y="0" width="20" height="8" rx="2" fill="rgba(200,230,200,0.3)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
-                </svg>
+            <!-- Zero Sugar -->
+            <article class="product-card product-card--zero" role="listitem" data-reveal>
+              <div class="product-card__bg" aria-hidden="true"></div>
+              <div class="product-card__visual" aria-hidden="true">
+                <div class="product-can" data-color="black">
+                  <div class="can-shine"></div>
+                  <div class="can-label-area">
+                    <span class="can-brand">Coca&#8209;Cola</span>
+                    <span class="can-variant">Zero Sugar</span>
+                  </div>
+                  <div class="can-bottom"></div>
+                </div>
               </div>
-              <div class="product-card__info">
-                <h3 class="product-card__name">Coca‑Cola<br><em>Light</em></h3>
-                <p class="product-card__desc">Lighter feel, full flavour. A refreshing choice for every moment.</p>
-                <a href="#" class="product-card__link">Explore →</a>
+              <div class="product-card__content">
+                <span class="product-tag">Zero Sugar</span>
+                <h3 class="product-name">Coca-Cola<br>Zero Sugar</h3>
+                <p class="product-desc">Same iconic taste. Zero sugar. Zero compromise.</p>
+                <a href="#" class="product-link" aria-label="Learn more about Coca-Cola Zero Sugar">
+                  <span>Learn more</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
               </div>
-            </li>
+            </article>
 
-            <li class="product-card js-reveal">
-              <div class="product-card__visual">
-                <div class="product-card__bg product-card__bg--starlight"></div>
-                <svg class="product-card__bottle" viewBox="0 0 100 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M42 5 L45 1 L55 1 L58 5 L60 18 C70 24 78 38 79 55 L80 110 C81 125 82 140 82 155 C82 212 74 254 50 256 C26 254 18 212 18 155 C18 140 19 125 20 110 L21 55 C22 38 30 24 40 18 Z" fill="rgba(240,220,160,0.2)" stroke="rgba(240,220,160,0.45)" stroke-width="1.5"/>
-                  <rect x="24" y="98" width="52" height="76" rx="3" fill="rgba(240,220,160,0.15)" stroke="rgba(240,220,160,0.3)" stroke-width="1"/>
-                  <text x="50" y="130" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="11" fill="white" letter-spacing="0.5">COCA‑COLA</text>
-                  <text x="50" y="147" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="10" fill="rgba(255,235,180,0.95)" letter-spacing="1">STARLIGHT</text>
-                  <rect x="40" y="0" width="20" height="8" rx="2" fill="rgba(240,220,160,0.3)" stroke="rgba(255,235,180,0.5)" stroke-width="1"/>
-                </svg>
+            <!-- Cherry -->
+            <article class="product-card product-card--cherry" role="listitem" data-reveal>
+              <div class="product-card__bg" aria-hidden="true"></div>
+              <div class="product-card__visual" aria-hidden="true">
+                <div class="product-can" data-color="cherry">
+                  <div class="can-shine"></div>
+                  <div class="can-label-area">
+                    <span class="can-brand">Cherry</span>
+                    <span class="can-variant">Coke</span>
+                  </div>
+                  <div class="can-bottom"></div>
+                </div>
               </div>
-              <div class="product-card__info">
-                <h3 class="product-card__name">Coca‑Cola<br><em>Starlight</em></h3>
-                <p class="product-card__desc">Inspired by the cosmos — a unique flavour that reaches for the stars.</p>
-                <a href="#" class="product-card__link">Explore →</a>
+              <div class="product-card__content">
+                <span class="product-tag">Cherry</span>
+                <h3 class="product-name">Cherry<br>Coke</h3>
+                <p class="product-desc">A bold cherry burst layered over the classic Coke taste.</p>
+                <a href="#" class="product-link" aria-label="Learn more about Cherry Coke">
+                  <span>Learn more</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
               </div>
-            </li>
-          </ul>
+            </article>
+
+            <!-- Orange Spiced -->
+            <article class="product-card product-card--orange" role="listitem" data-reveal>
+              <div class="product-card__bg" aria-hidden="true"></div>
+              <div class="product-card__visual" aria-hidden="true">
+                <div class="product-can" data-color="orange">
+                  <div class="can-shine"></div>
+                  <div class="can-label-area">
+                    <span class="can-brand">Orange</span>
+                    <span class="can-variant">Spiced</span>
+                  </div>
+                  <div class="can-bottom"></div>
+                </div>
+              </div>
+              <div class="product-card__content">
+                <span class="product-tag">Limited</span>
+                <h3 class="product-name">Coke<br>Orange Spiced</h3>
+                <p class="product-desc">Vibrant orange and warm spice notes meet the classic Coke taste.</p>
+                <a href="#" class="product-link" aria-label="Learn more about Coke Orange Spiced">
+                  <span>Learn more</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Starlight -->
+            <article class="product-card product-card--starlight" role="listitem" data-reveal>
+              <div class="product-card__bg" aria-hidden="true">
+                <div class="starlight-particles">
+                  <div class="star s--1"></div>
+                  <div class="star s--2"></div>
+                  <div class="star s--3"></div>
+                  <div class="star s--4"></div>
+                  <div class="star s--5"></div>
+                </div>
+              </div>
+              <div class="product-card__visual" aria-hidden="true">
+                <div class="product-can" data-color="starlight">
+                  <div class="can-shine"></div>
+                  <div class="can-label-area">
+                    <span class="can-brand">Coke</span>
+                    <span class="can-variant">Starlight</span>
+                  </div>
+                  <div class="can-bottom"></div>
+                </div>
+              </div>
+              <div class="product-card__content">
+                <span class="product-tag">Innovation</span>
+                <h3 class="product-name">Coke<br>Starlight</h3>
+                <p class="product-desc">Inspired by the cosmos. A taste that takes you somewhere new.</p>
+                <a href="#" class="product-link" aria-label="Learn more about Coke Starlight">
+                  <span>Learn more</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+
+          </div>
         </div>
       </section>
 
-      <!-- ─── STORY ──────────────────────────────────────────────── -->
-      <section class="story" id="story" aria-labelledby="story-heading">
-        <div class="story-inner">
-          <div class="story-text js-reveal">
-            <p class="section-eyebrow">Since 1886</p>
-            <h2 class="section-heading" id="story-heading">More Than a Drink —<br><em>A Feeling</em></h2>
-            <p class="story-body">On May 8, 1886, a pharmacist named John Stith Pemberton created a caramel-coloured syrup in a three-legged brass kettle in his backyard in Atlanta. Carbonated water was added, and the drink — priced at five cents a glass — was proclaimed "Delicious and Refreshing."</p>
-            <p class="story-body">Today, Coca‑Cola is enjoyed in more than 200 countries and territories around the world. We believe in refreshing the world and making a difference — one bottle, one can, one sip at a time.</p>
-            <a href="#" class="btn btn--outline">Read the Full Story</a>
-          </div>
-
-          <div class="story-visual js-reveal" aria-hidden="true">
-            <div class="story-timeline">
-              <div class="timeline-item">
-                <span class="timeline-year">1886</span>
-                <span class="timeline-event">The first glass poured in Atlanta</span>
-              </div>
-              <div class="timeline-item">
-                <span class="timeline-year">1915</span>
-                <span class="timeline-event">The iconic contour bottle designed</span>
-              </div>
-              <div class="timeline-item">
-                <span class="timeline-year">1971</span>
-                <span class="timeline-event">"I'd Like to Buy the World a Coke"</span>
-              </div>
-              <div class="timeline-item">
-                <span class="timeline-year">1993</span>
-                <span class="timeline-event">"Always Coca‑Cola" campaign</span>
-              </div>
-              <div class="timeline-item">
-                <span class="timeline-year">2016</span>
-                <span class="timeline-event">"Taste the Feeling" unified brand story</span>
-              </div>
-              <div class="timeline-item">
-                <span class="timeline-year">Today</span>
-                <span class="timeline-event">200+ countries. One feeling.</span>
-              </div>
-            </div>
+      <!-- Brand Story Section -->
+      <section class="brand-story section" id="story" aria-labelledby="story-heading">
+        <div class="story-number-strip story-number-strip--top" aria-hidden="true">
+          <div class="number-track">
+            <span>1886</span><span class="nd">&mdash;</span>
+            <span>200+ Countries</span><span class="nd">&mdash;</span>
+            <span>2B Servings Daily</span><span class="nd">&mdash;</span>
+            <span>1 Iconic Feeling</span><span class="nd">&mdash;</span>
+            <span>1886</span><span class="nd">&mdash;</span>
+            <span>200+ Countries</span><span class="nd">&mdash;</span>
+            <span>2B Servings Daily</span><span class="nd">&mdash;</span>
+            <span>1 Iconic Feeling</span><span class="nd">&mdash;</span>
           </div>
         </div>
-
-        <div class="story-stat-band" aria-label="Key facts">
-          <dl class="stat-list">
-            <div class="stat-item js-counter">
-              <dt class="stat-label">Countries &amp; Territories</dt>
-              <dd class="stat-value" data-target="200">0</dd>
-            </div>
-            <div class="stat-item js-counter">
-              <dt class="stat-label">Daily Servings (millions)</dt>
-              <dd class="stat-value" data-target="2000">0</dd>
-            </div>
-            <div class="stat-item js-counter">
-              <dt class="stat-label">Brand Portfolio</dt>
-              <dd class="stat-value" data-target="500">0</dd>
-            </div>
-            <div class="stat-item js-counter">
-              <dt class="stat-label">Years of Refreshment</dt>
-              <dd class="stat-value" data-target="139">0</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <!-- ─── SUSTAINABILITY ─────────────────────────────────────── -->
-      <section class="sustainability" id="sustainability" aria-labelledby="sustain-heading">
         <div class="container">
-          <header class="section-header section-header--light">
-            <p class="section-eyebrow">Planet & People</p>
-            <h2 class="section-heading" id="sustain-heading">Doing Business<br>the Right Way</h2>
-          </header>
+          <div class="story-grid">
+            <div class="story-left" data-reveal>
+              <span class="section-eyebrow section-eyebrow--dim">Our Story</span>
+              <h2 id="story-heading" class="section-heading section-heading--light">
+                130 Years<br>of <em>Iconicity.</em>
+              </h2>
+              <div class="story-timeline">
+                <div class="timeline-item">
+                  <span class="timeline-year">1886</span>
+                  <p>Dr. John Pemberton creates the original Coca-Cola formula in a brass kettle in Atlanta, Georgia.</p>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-year">1915</span>
+                  <p>The iconic contour bottle is introduced &mdash; designed to be recognisable even in the dark.</p>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-year">1971</span>
+                  <p>&ldquo;I&rsquo;d Like to Teach the World to Sing&rdquo; becomes one of the most beloved ads in history.</p>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-year">Today</span>
+                  <p>200+ countries. 2 billion servings per day. One feeling, felt everywhere.</p>
+                </div>
+              </div>
+            </div>
+            <div class="story-right" data-reveal>
+              <div class="story-archive">
+                <div class="archive-card archive-card--1">
+                  <div class="archive-inner">
+                    <span class="archive-label">Atlanta, 1886</span>
+                    <div class="archive-icon">
+                      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+                        <path d="M28 22 C28 22 32 26 32 40 C32 54 28 58 28 58" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+                        <path d="M52 22 C52 22 48 26 48 40 C48 54 52 58 52 58" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+                        <path d="M20 40 L60 40" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+                        <text x="40" y="44" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="10" fill="currentColor" opacity="0.5">1886</text>
+                      </svg>
+                    </div>
+                    <p class="archive-text">&ldquo;Delicious and Refreshing&rdquo; &mdash; the original newspaper ad</p>
+                  </div>
+                </div>
+                <div class="archive-card archive-card--2">
+                  <div class="archive-inner">
+                    <span class="archive-label">The Contour Bottle, 1915</span>
+                    <div class="archive-icon">
+                      <svg viewBox="0 0 60 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M24 24 C24 24 14 36 12 54 C10 72 10 88 12 104 C14 118 18 124 30 124 C42 124 46 118 48 104 C50 88 50 72 48 54 C46 36 36 24 36 24 Z" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.6"/>
+                        <path d="M26 24 L26 14 M34 24 L34 14" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+                        <rect x="22" y="6" width="16" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+                      </svg>
+                    </div>
+                    <p class="archive-text">Designed to be recognised by touch alone in complete darkness</p>
+                  </div>
+                </div>
+                <div class="story-pullquote">
+                  <blockquote>
+                    <p>&ldquo;Coca-Cola is not a drink. It is a feeling that passes from one hand to another.&rdquo;</p>
+                  </blockquote>
+                  <cite>&mdash; Roberto Goizueta, former CEO</cite>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <ul class="sustain-grid" role="list">
-            <li class="sustain-card js-reveal">
+      <!-- Sustainability Section -->
+      <section class="sustainability section" id="sustainability" aria-labelledby="sustain-heading">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="section-eyebrow">Better for the World</span>
+            <h2 id="sustain-heading" class="section-heading">
+              Refreshing the World,<br><em>Responsibly.</em>
+            </h2>
+            <p class="section-intro">
+              We are committed to a future where every bottle and can creates a positive impact &mdash;
+              on communities, waterways, and the planet.
+            </p>
+          </div>
+          <div class="sustain-cards" role="list">
+
+            <article class="sustain-card" role="listitem" data-reveal>
+              <div class="sustain-card__number" aria-hidden="true">01</div>
               <div class="sustain-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/>
-                  <path d="M24 12 C18 12 14 17 14 22 C14 30 24 36 24 36 C24 36 34 30 34 22 C34 17 30 12 24 12Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
-                  <path d="M24 20 L24 28 M20 24 L28 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M24 6 C14 6 6 14 6 24 C6 34 14 38 24 44 C34 38 42 34 42 24 C42 14 34 6 24 6Z"/>
+                  <path d="M24 44 L24 26" stroke-opacity="0.4"/>
+                  <path d="M24 26 C24 26 18 20 14 20" stroke-opacity="0.4"/>
+                  <path d="M24 26 C24 26 30 22 34 22" stroke-opacity="0.4"/>
                 </svg>
               </div>
               <h3 class="sustain-card__title">Water Stewardship</h3>
-              <p class="sustain-card__desc">We return 100% of the water used in our beverages to communities and nature through replenishment projects worldwide.</p>
-            </li>
-            <li class="sustain-card js-reveal">
+              <p class="sustain-card__desc">We aim to replenish 100% of the water used in our beverages by 2030, giving back to ecosystems that depend on it.</p>
+              <div class="sustain-progress">
+                <div class="sustain-progress__fill" style="--pct: 78"></div>
+                <span class="sustain-progress__label">78% of target reached</span>
+              </div>
+            </article>
+
+            <article class="sustain-card sustain-card--featured" role="listitem" data-reveal>
+              <div class="sustain-card__number" aria-hidden="true">02</div>
               <div class="sustain-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/>
-                  <path d="M16 32 L24 16 L32 32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M18 28 L30 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="24" cy="24" r="16"/>
+                  <path d="M24 8 L24 14"/>
+                  <path d="M24 34 L24 40"/>
+                  <path d="M8 24 L14 24"/>
+                  <path d="M34 24 L40 24"/>
+                  <path d="M16 16 C16 16 20 20 24 20 C28 20 32 16 32 16"/>
+                  <path d="M16 32 C16 32 20 28 24 28 C28 28 32 32 32 32"/>
+                </svg>
+              </div>
+              <h3 class="sustain-card__title">Circular Packaging</h3>
+              <p class="sustain-card__desc">Our World Without Waste vision: every bottle or can designed to be collected and fully recycled. 100% recyclable packaging by 2025.</p>
+              <div class="sustain-progress">
+                <div class="sustain-progress__fill" style="--pct: 90"></div>
+                <span class="sustain-progress__label">90% packaging now recyclable</span>
+              </div>
+            </article>
+
+            <article class="sustain-card" role="listitem" data-reveal>
+              <div class="sustain-card__number" aria-hidden="true">03</div>
+              <div class="sustain-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M6 38 L12 26 L20 32 L28 18 L36 24 L42 12"/>
+                  <path d="M6 42 L42 42"/>
+                  <circle cx="28" cy="18" r="3" fill="currentColor" stroke="none" opacity="0.4"/>
                 </svg>
               </div>
               <h3 class="sustain-card__title">Climate Action</h3>
-              <p class="sustain-card__desc">Our ambition: reduce absolute carbon emissions 25% by 2030 and achieve net zero by 2050 across our value chain.</p>
-            </li>
-            <li class="sustain-card js-reveal">
-              <div class="sustain-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/>
-                  <path d="M16 24 C16 19.6 19.6 16 24 16 C28.4 16 32 19.6 32 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                  <path d="M12 32 L36 32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                  <path d="M20 32 C20 32 20 28 24 28 C28 28 28 32 28 32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
+              <p class="sustain-card__desc">Committed to science-based targets &mdash; a 25% reduction in carbon footprint across our value chain by 2030, aligned with Paris Agreement.</p>
+              <div class="sustain-progress">
+                <div class="sustain-progress__fill" style="--pct: 55"></div>
+                <span class="sustain-progress__label">55% of emissions reduction target met</span>
               </div>
-              <h3 class="sustain-card__title">Packaging &amp; Recycling</h3>
-              <p class="sustain-card__desc">By 2030 we aim to collect and recycle the equivalent of every bottle or can we sell. No Coca‑Cola packaging left in nature.</p>
-            </li>
-            <li class="sustain-card js-reveal">
-              <div class="sustain-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/>
-                  <path d="M24 16 L24 32 M18 20 L30 20 M16 28 L32 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <h3 class="sustain-card__title">Women's Empowerment</h3>
-              <p class="sustain-card__desc">5by20 — our commitment to enable the economic empowerment of 5 million women entrepreneurs by 2020. Mission accomplished, now expanding.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
+            </article>
 
-      <!-- ─── COMMUNITY / HAPPINESS BANNER ─────────────────────── -->
-      <section class="happiness" id="community" aria-labelledby="happiness-heading">
-        <div class="happiness-inner">
-          <div class="happiness-text js-reveal">
-            <p class="section-eyebrow section-eyebrow--dark">Community</p>
-            <h2 class="section-heading happiness-heading" id="happiness-heading">
-              Connecting<br>the World<br>Through Joy
-            </h2>
-            <p class="happiness-body">From the first Coke shared over a family dinner to the cold can cracked open at the stadium — Coca‑Cola has been there. We believe in the power of shared moments, laughter, and genuine connection.</p>
-            <a href="#" class="btn btn--red">Join the Community</a>
-          </div>
-
-          <div class="happiness-mosaic js-reveal" aria-hidden="true">
-            <div class="mosaic-item mosaic-item--tall mosaic-item--red">
-              <div class="mosaic-pattern"></div>
-            </div>
-            <div class="mosaic-item mosaic-item--wide mosaic-item--dark">
-              <span class="mosaic-quote">"Always Coca‑Cola."</span>
-            </div>
-            <div class="mosaic-item mosaic-item--sm mosaic-item--light">
-              <div class="mosaic-bubble-grid" aria-hidden="true">
-                <span></span><span></span><span></span>
-                <span></span><span></span><span></span>
-                <span></span><span></span><span></span>
-              </div>
-            </div>
-            <div class="mosaic-item mosaic-item--md mosaic-item--accent">
-              <svg class="mosaic-bottle-sm" viewBox="0 0 60 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M26 4L28 1L32 1L34 4L36 12C42 16 46 24 47 34L48 68C49 77 49 86 49 94C49 128 44 154 30 156C16 154 11 128 11 94C11 86 11 77 12 68L13 34C14 24 18 16 24 12Z" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="1.2"/>
-              </svg>
-            </div>
           </div>
         </div>
       </section>
 
-      <!-- ─── CTA / FIND A DRINK ─────────────────────────────────── -->
-      <section class="cta-band" id="contact" aria-labelledby="cta-heading">
-        <div class="container cta-band__inner">
-          <div class="cta-band__copy js-reveal">
-            <h2 class="cta-band__heading" id="cta-heading">Find Your<br>Perfect Refreshment</h2>
-            <p class="cta-band__sub">Explore our full range of drinks and find the one that speaks to your moment.</p>
-          </div>
-          <div class="cta-band__actions js-reveal">
-            <a href="#" class="btn btn--white-on-red">Shop Now</a>
-            <a href="#" class="btn btn--white-outline">Find Near Me</a>
+      <!-- CTA Section -->
+      <section class="cta-band section" id="contact" aria-labelledby="cta-heading">
+        <div class="cta-band__bg" aria-hidden="true">
+          <div class="cta-bg-ripple cta-bg-ripple--1"></div>
+          <div class="cta-bg-ripple cta-bg-ripple--2"></div>
+          <div class="cta-bg-ripple cta-bg-ripple--3"></div>
+        </div>
+        <div class="container">
+          <div class="cta-band__inner" data-reveal>
+            <div class="cta-band__text">
+              <h2 id="cta-heading" class="cta-band__heading">
+                Your next<br><em>great moment</em><br>starts here.
+              </h2>
+              <p>Find your favourite Coca-Cola product at a store near you, or discover a new flavour.</p>
+            </div>
+            <div class="cta-band__actions">
+              <a href="#products" class="btn btn-primary btn-lg">
+                <span>Find a Drink</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#story" class="btn btn-outline-light btn-lg">Explore Our History</a>
+            </div>
+            <div class="cta-band__stat-row" aria-label="Key statistics">
+              <div class="cta-stat">
+                <span class="cta-stat__num">130<sup>+</sup></span>
+                <span class="cta-stat__label">Years of Taste</span>
+              </div>
+              <div class="cta-stat">
+                <span class="cta-stat__num">200<sup>+</sup></span>
+                <span class="cta-stat__label">Countries</span>
+              </div>
+              <div class="cta-stat">
+                <span class="cta-stat__num">2B</span>
+                <span class="cta-stat__label">Servings Daily</span>
+              </div>
+              <div class="cta-stat">
+                <span class="cta-stat__num">500<sup>+</sup></span>
+                <span class="cta-stat__label">Brand Varieties</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
     </main>
 
-    <!-- ─── FOOTER ────────────────────────────────────────────────── -->
-    <footer class="site-footer" role="contentinfo">
-      <div class="footer-inner container">
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
         <div class="footer-brand">
-          <svg class="footer-wordmark" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-            <text x="0" y="48" font-family="'Bebas Neue', sans-serif" font-size="52" fill="currentColor" letter-spacing="2">COCA‑COLA</text>
-          </svg>
-          <p class="footer-tagline">Refreshing the world since 1886.</p>
+          <a href="#home" class="footer-logo" aria-label="Coca-Cola home">
+            <span class="coke-wordmark coke-wordmark--light">Coca&#8209;Cola</span>
+          </a>
+          <p class="footer-tagline">Taste the Feeling.<br>Since 1886.</p>
+          <div class="footer-social" aria-label="Social media">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="X (Twitter)">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M22.54 6.42C22.27 5.37 21.45 4.55 20.4 4.27 18.55 3.75 12 3.75 12 3.75s-6.55 0-8.4.52C2.55 4.55 1.73 5.37 1.46 6.42 1 8.4 1 12 1 12s0 3.6.46 5.58c.27 1.05 1.09 1.87 2.14 2.15C5.45 20.25 12 20.25 12 20.25s6.55 0 8.4-.52c1.05-.28 1.87-1.1 2.14-2.15C23 15.6 23 12 23 12s0-3.6-.46-5.58z"/>
+                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+          </div>
         </div>
-
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <div class="footer-nav__col">
-            <h3 class="footer-nav__heading">Products</h3>
-            <ul role="list">
-              <li><a href="#">Classic</a></li>
-              <li><a href="#">Zero Sugar</a></li>
-              <li><a href="#">Light</a></li>
-              <li><a href="#">Starlight</a></li>
-            </ul>
-          </div>
-          <div class="footer-nav__col">
-            <h3 class="footer-nav__heading">Company</h3>
-            <ul role="list">
-              <li><a href="#">Our Story</a></li>
-              <li><a href="#">Sustainability</a></li>
-              <li><a href="#">Investors</a></li>
-              <li><a href="#">Careers</a></li>
-            </ul>
-          </div>
-          <div class="footer-nav__col">
-            <h3 class="footer-nav__heading">Community</h3>
-            <ul role="list">
-              <li><a href="#">Share a Coke</a></li>
-              <li><a href="#">Happiness Campaign</a></li>
-              <li><a href="#">Brand Partnerships</a></li>
-              <li><a href="#">Newsroom</a></li>
-            </ul>
-          </div>
-          <div class="footer-nav__col">
-            <h3 class="footer-nav__heading">Legal</h3>
-            <ul role="list">
-              <li><a href="#">Privacy Policy</a></li>
-              <li><a href="#">Cookie Settings</a></li>
-              <li><a href="#">Terms of Use</a></li>
-              <li><a href="#">Accessibility</a></li>
-            </ul>
-          </div>
+        <nav class="footer-nav" aria-label="Products navigation">
+          <h3 class="footer-nav-heading">Products</h3>
+          <ul role="list">
+            <li><a href="#products">Coca-Cola Classic</a></li>
+            <li><a href="#products">Zero Sugar</a></li>
+            <li><a href="#products">Cherry Coke</a></li>
+            <li><a href="#products">Orange Spiced</a></li>
+            <li><a href="#products">Coke Starlight</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Company navigation">
+          <h3 class="footer-nav-heading">Company</h3>
+          <ul role="list">
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#sustainability">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press Room</a></li>
+            <li><a href="#">Investors</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Legal navigation">
+          <h3 class="footer-nav-heading">Legal</h3>
+          <ul role="list">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Cookie Settings</a></li>
+            <li><a href="#">Accessibility</a></li>
+          </ul>
         </nav>
       </div>
-
-      <div class="footer-bottom container">
-        <p class="footer-copyright">&copy; 2026 The Coca‑Cola Company. All rights reserved.</p>
-        <div class="footer-social" aria-label="Social media">
-          <a href="#" aria-label="Instagram" class="social-link">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          </a>
-          <a href="#" aria-label="Facebook" class="social-link">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="#" aria-label="Twitter / X" class="social-link">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 4l7 7M4 20l7-7m5-9l-5 5m5 9l-5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </a>
-          <a href="#" aria-label="YouTube" class="social-link">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M10 9l5 3-5 3V9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          </a>
+      <div class="footer-bottom">
+        <div class="container">
+          <p>&copy; 2026 The Coca-Cola Company. All rights reserved.</p>
+          <p>Coca-Cola, the Contour Bottle and related marks are trademarks of The Coca-Cola Company.</p>
         </div>
       </div>
     </footer>

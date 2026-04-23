@@ -1,97 +1,160 @@
-import './style.css'
+/**
+ * Coca-Cola Website — Interactions & Animations
+ */
 
-// Sticky header on scroll
-const header = document.getElementById('site-header')
-
-function onScroll() {
-  if (window.scrollY > 40) {
-    header.classList.add('scrolled')
-  } else {
-    header.classList.remove('scrolled')
-  }
+// ============================================================
+// Header: scroll-based state
+// ============================================================
+const header = document.getElementById('site-header');
+if (header) {
+  const onScroll = () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 }
 
-window.addEventListener('scroll', onScroll, { passive: true })
-onScroll()
-
+// ============================================================
 // Mobile nav toggle
-const navToggle = document.getElementById('nav-toggle')
-const navLinks  = document.getElementById('nav-links')
+// ============================================================
+const navToggle = document.getElementById('nav-toggle');
+const navLinks  = document.getElementById('nav-links');
+if (navToggle && navLinks) {
+  navToggle.addEventListener('click', () => {
+    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!expanded));
+    navLinks.classList.toggle('is-open', !expanded);
+  });
 
-navToggle?.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('open')
-  navToggle.setAttribute('aria-expanded', String(isOpen))
-})
+  // Close on link click (mobile)
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navToggle.setAttribute('aria-expanded', 'false');
+      navLinks.classList.remove('is-open');
+    });
+  });
 
-// Close mobile nav on link click
-navLinks?.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open')
-    navToggle?.setAttribute('aria-expanded', 'false')
-  })
-})
+  // Close on outside click
+  document.addEventListener('click', e => {
+    if (!header.contains(e.target)) {
+      navToggle.setAttribute('aria-expanded', 'false');
+      navLinks.classList.remove('is-open');
+    }
+  });
+}
 
-// Scroll-triggered reveal
+// ============================================================
+// Intersection Observer: reveal animations
+// ============================================================
 const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
+  entries => {
+    entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible')
-        revealObserver.unobserve(entry.target)
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
       }
-    })
+    });
   },
-  { threshold: 0.12 }
-)
+  { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+);
 
-document.querySelectorAll(
-  '.service-card, .gallery-item, .process-step, .testimonial, .reason, .value-item, .about-text-col, .about-image-col'
-).forEach((el) => {
-  el.classList.add('js-reveal')
-  revealObserver.observe(el)
-})
+document.querySelectorAll('[data-reveal]').forEach((el, i) => {
+  // Stagger siblings within the same parent
+  const siblings = el.parentElement.querySelectorAll('[data-reveal]');
+  const idx = Array.from(siblings).indexOf(el);
+  el.style.transitionDelay = `${idx * 80}ms`;
+  revealObserver.observe(el);
+});
 
-// Contact form — client-side feedback (no backend needed for pilot)
-const form       = document.getElementById('contact-form')
-const submitBtn  = document.getElementById('form-submit')
-const formWrap   = document.querySelector('.contact-form-wrap')
+// ============================================================
+// Progress bars: animate when visible
+// ============================================================
+const progressObserver = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.width = `calc(var(--pct) * 1%)`;
+        progressObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.4 }
+);
 
-form?.addEventListener('submit', (e) => {
-  e.preventDefault()
+document.querySelectorAll('.sustain-progress__fill').forEach(bar => {
+  bar.style.width = '0';
+  bar.style.transition = 'width 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s';
+  progressObserver.observe(bar);
+});
 
-  const data = new FormData(form)
-  const firstName = data.get('firstName')?.toString().trim()
-  const email     = data.get('email')?.toString().trim()
+// ============================================================
+// Smooth active-section nav highlight
+// ============================================================
+const sections = document.querySelectorAll('section[id]');
+const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
 
-  if (!firstName || !email) {
-    const firstEmpty = form.querySelector(':invalid')
-    firstEmpty?.focus()
-    return
-  }
+const sectionObserver = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navAnchors.forEach(a => {
+          const matches = a.getAttribute('href') === `#${id}`;
+          a.style.color = matches ? 'var(--white)' : '';
+        });
+      }
+    });
+  },
+  { threshold: 0.35 }
+);
+sections.forEach(s => sectionObserver.observe(s));
 
-  submitBtn.disabled = true
-  submitBtn.textContent = 'Sending…'
+// ============================================================
+// Product cards: tilt on hover (desktop only)
+// ============================================================
+if (!window.matchMedia('(hover: none)').matches) {
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width  - 0.5;
+      const y = (e.clientY - rect.top)  / rect.height - 0.5;
+      card.style.transform = `
+        translateY(-6px)
+        perspective(600px)
+        rotateY(${x * 5}deg)
+        rotateX(${-y * 5}deg)
+      `;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
 
-  // Simulate a brief send delay for the pilot
+// ============================================================
+// Hero heading: character reveal on load
+// ============================================================
+const heroHeading = document.querySelector('.hero-heading');
+if (heroHeading && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Trigger via CSS, but also ensure the heading is ready
   setTimeout(() => {
-    formWrap.innerHTML = `
-      <div class="form-success">
-        <h3>Thank you, ${firstName}!</h3>
-        <p>Your enquiry has been received. We&rsquo;ll be in touch within one working day.</p>
-      </div>
-    `
-  }, 800)
-})
+    heroHeading.classList.add('is-visible');
+  }, 100);
+}
 
-// Smooth anchor scroll with header offset
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', (e) => {
-    const id = anchor.getAttribute('href').slice(1)
-    const target = document.getElementById(id)
-    if (!target) return
-    e.preventDefault()
-    const offset = header.offsetHeight + 16
-    const top = target.getBoundingClientRect().top + window.scrollY - offset
-    window.scrollTo({ top, behavior: 'smooth' })
-  })
-})
+// ============================================================
+// Sustainability cards: stagger reveal
+// ============================================================
+const sustainCards = document.querySelectorAll('.sustain-card[data-reveal]');
+sustainCards.forEach((card, i) => {
+  card.style.transitionDelay = `${i * 120}ms`;
+});
+
+// ============================================================
+// Ticker duplicate guard: only add if not pre-duplicated
+// ============================================================
+const tickers = document.querySelectorAll('.ticker-track, .number-track');
+tickers.forEach(track => {
+  // The HTML already includes duplicated content for seamless looping
+  // No JS needed — CSS animation handles it
+});
